@@ -10,7 +10,26 @@
   <rights>All rights reserved 2026, AOKAOKA</rights>
   <subtitle>不经一事，不长一智</subtitle>
   <title>奥梁小栈</title>
-  <updated>2026-11-28T07:12:47.889Z</updated>
+  <updated>2026-12-01T08:56:49.647Z</updated>
+  <entry>
+    <author>
+      <name>AOKAOKA</name>
+    </author>
+    <category term="AI" scheme="https://blog.aokaoka.top/categories/AI/"/>
+    <category term="AI" scheme="https://blog.aokaoka.top/tags/AI/"/>
+    <category term="Claude Code" scheme="https://blog.aokaoka.top/tags/Claude-Code/"/>
+    <category term="工作流" scheme="https://blog.aokaoka.top/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/"/>
+    <category term="存档模式" scheme="https://blog.aokaoka.top/tags/%E5%AD%98%E6%A1%A3%E6%A8%A1%E5%BC%8F/"/>
+    <content>
+      <![CDATA[<p>用 Claude Code 久了，会遇到一个很现实的问题：会话越长，越不敢关。</p><p>上下文窗口有硬上限，超了会触发自动总结。总结是有损的：目标、决定和结论可能留下，逐字原文、完整文件、命令输出和试错过程会被压掉。更麻烦的是，这种损失不会立刻报错——后面的回答看起来正常，其实建立在残缺的信息上。</p><p>我试过另一种做法：不硬撑一个超长会话，而是把跨会话需要的状态从对话里搬出来，落到文件系统。会话只负责当前任务，随时可以换。</p><p>这套做法我给它起了个名字，叫「存档模式」（Save Mode）。</p><p>一句话：<strong>会话是草稿纸，工作区是存档点；会话可换，状态不换。</strong></p><h2 id="为什么不再硬撑长会话"><a href="#为什么不再硬撑长会话" class="headerlink" title="为什么不再硬撑长会话"></a>为什么不再硬撑长会话</h2><p>长会话有三个代价。</p><p>第一，<strong>压缩有损</strong>。自动总结会保留任务目标和关键决定，但会丢掉原始文本、完整文件、大段命令输出和中间试错。损失不会表现为崩溃，而是让后续回答「基于残缺信息但看起来很合理」。</p><p>第二，<strong>成本上升</strong>。每一轮都会把历史重新计入输入，token 消耗随轮数增长。</p><p>第三，<strong>注意力稀释</strong>。无关历史越多，模型抓住当前关键信息的概率越低。</p><p>所以目标不是「让一个会话永远不爆」，而是「让换会话不丢状态」。</p><h2 id="一条评论给的启发"><a href="#一条评论给的启发" class="headerlink" title="一条评论给的启发"></a>一条评论给的启发</h2><p>起因是一张 B 站评论截图。评论者提出：用「记忆空间」和单独工作区做长期基础；让 AI 把整理后的记忆写进去，自动转交会话；增加人格工作卡，允许 AI 自己维护、追加补丁；允许 AI 主动跨会话查询。</p><p>评论者自述用了半个月，相比之前 388 轮的超长上下文，「智力上来了、速度快了、token 也省了」。</p><p>这是个人经验，没有可复现的测量方法。我把它当成需求假设，而不是结论证据——先搭一个最小版本，自己跑一段时间。</p><h2 id="存档模式是什么"><a href="#存档模式是什么" class="headerlink" title="存档模式是什么"></a>存档模式是什么</h2><p>定义：把跨会话需要的状态（进度、决定、事实、偏好、人格约束）持久化到文件；会话只作为一次任务的临时上下文；通过启动注入和结束捕获，把状态在会话之间传递。</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">会话 A ──┐</span><br><span class="line">会话 B ──┼──▶ 工作区（交接条 / 记忆库 / 人格卡）──▶ 会话 C</span><br><span class="line">会话 C ──┘</span><br></pre></td></tr></table></figure><p>它不是让上下文无限大，不是全量对话 RAG，也不是自动记忆插件的黑盒。它更像一套约定：什么时候读、读什么、什么时候写、写到哪里。</p><h2 id="五个部件"><a href="#五个部件" class="headerlink" title="五个部件"></a>五个部件</h2><h3 id="1-记忆库：一文件一事实"><a href="#1-记忆库：一文件一事实" class="headerlink" title="1. 记忆库：一文件一事实"></a>1. 记忆库：一文件一事实</h3><p>每条记忆一个文件，带固定的 frontmatter：</p><figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">name: example</span><br><span class="line">description: 一句话摘要，用来判断相关性</span><br><span class="line">metadata:</span><br><span class="line"><span class="section">  type: feedback</span></span><br><span class="line"><span class="section">---</span></span><br></pre></td></tr></table></figure><p>索引 <code>MEMORY.md</code> 一行一个：</p><figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> [<span class="string">标题</span>](<span class="link">file.md</span>) — 一句话钩子</span><br></pre></td></tr></table></figure><p>原则是「一文件一事实」：同一件事更新已有文件，不新建；密钥、令牌不进记忆库。我目前有 66 条记忆，索引 66 行。</p><h3 id="2-工作区：档案柜"><a href="#2-工作区：档案柜" class="headerlink" title="2. 工作区：档案柜"></a>2. 工作区：档案柜</h3><p>工作区里放交接条、人格卡、日志和钩子脚本。它不参与当前对话，但每次新会话都要从这里「读档」。</p><h3 id="3-交接条：存档文件"><a href="#3-交接条：存档文件" class="headerlink" title="3. 交接条：存档文件"></a>3. 交接条：存档文件</h3><p>交接条（<code>HANDOFF.md</code>）只记六件事：</p><ol><li>当前主线</li><li>进行中（项目 &#x2F; 状态 &#x2F; 下一步）</li><li>最近决定</li><li>待办</li><li>最近踩过的坑</li><li>指针（关键文件与路径）</li></ol><p>规则是：只写结论和下一步，不抄对话原文；重要内容前置；控制在 120 行 &#x2F; 12KB 以内，旧条目移到归档。</p><h3 id="4-人格卡：只追加补丁"><a href="#4-人格卡：只追加补丁" class="headerlink" title="4. 人格卡：只追加补丁"></a>4. 人格卡：只追加补丁</h3><p>人格卡（<code>persona.md</code>）的正文归用户，AI 只能在「补丁」区按日期追加一行。这样既允许人格随使用演进，又避免 AI 静默重写。</p><h3 id="5-钩子：自动读档和存档"><a href="#5-钩子：自动读档和存档" class="headerlink" title="5. 钩子：自动读档和存档"></a>5. 钩子：自动读档和存档</h3><ul><li><code>SessionStart</code>：补齐记忆索引、提示未归档会话、注入交接条；</li><li><code>SessionEnd</code>：读取会话记录尾部，提取最后一条用户&#x2F;助手文本，脱敏后写入 JSONL，供下次整理。</li></ul><p>钩子不调用模型、不修改原始会话记录、失败不阻止退出。</p><h2 id="一次会话怎么跑"><a href="#一次会话怎么跑" class="headerlink" title="一次会话怎么跑"></a>一次会话怎么跑</h2><ol><li><strong>读档</strong>：新会话启动，钩子注入交接条，记忆索引同时加载。</li><li><strong>干活</strong>：按需读取记忆正文、交接条、项目文件。</li><li><strong>阶段写回</strong>：一个阶段完成就更新交接条，不等到会话结束。</li><li><strong>收尾存档</strong>：新事实写进记忆库并更新索引；事件级内容写日志。</li><li><strong>压缩后</strong>：钩子重新注入交接条，补偿总结造成的信息损失。</li><li><strong>下次读档</strong>：新会话从第 1 步开始，接上进度。</li></ol><p>最关键的一条不是工具，而是<strong>阶段完成即写回</strong>。等到会话结束再写，往往会忘，或者已经没机会写。</p><h2 id="我踩过的坑"><a href="#我踩过的坑" class="headerlink" title="我踩过的坑"></a>我踩过的坑</h2><p>这套东西跑起来不难，难的是让它一直可靠。</p><h3 id="1-交接条会膨胀"><a href="#1-交接条会膨胀" class="headerlink" title="1. 交接条会膨胀"></a>1. 交接条会膨胀</h3><p>我的交接条一度长到 301 行 &#x2F; 158KB。钩子按「前 120 行」注入，实际输出 96KB——行数上限在长段落面前完全失效。</p><p>后来把它拆成「当前交接条 + 历史归档」，又给注入加了 12KB 的字节硬上限。现在交接条 64 行 &#x2F; 6.6KB，注入约 6.5KB。</p><h3 id="2-人格卡和记忆会打架"><a href="#2-人格卡和记忆会打架" class="headerlink" title="2. 人格卡和记忆会打架"></a>2. 人格卡和记忆会打架</h3><p>人格卡里写「每个会话最多 3 个子代理」，记忆里却记着「已经上调到 5 个」。补丁区漏了这次变更。</p><p>这说明「只追加补丁」能防静默重写，但防不了漏记。后来按确认改成 5，并补了补丁。规则只能降低风险，不能替代检查。</p><h3 id="3-钩子写了不等于跑了"><a href="#3-钩子写了不等于跑了" class="headerlink" title="3. 钩子写了不等于跑了"></a>3. 钩子写了不等于跑了</h3><p>配置里有钩子、手动执行也返回 0，不代表每次会话真的注入了。我这次会话开场就没看到注入块，只能按协议手动读交接条。</p><p>原因还没完全定位：可能是旧的 96KB 输出被应用丢弃，也可能是项目级配置没有按预期加载。拆分和字节上限可能已经解决，但需要下一次真实会话确认。</p><h3 id="4-SessionEnd-只做了模拟"><a href="#4-SessionEnd-只做了模拟" class="headerlink" title="4. SessionEnd 只做了模拟"></a>4. SessionEnd 只做了模拟</h3><p>捕获脚本用模拟输入测过，但真实会话结束后的记录还没产生。正常退出、<code>/clear</code> 会触发；强杀或断电可能不触发。</p><h3 id="5-多会话并发没有锁"><a href="#5-多会话并发没有锁" class="headerlink" title="5. 多会话并发没有锁"></a>5. 多会话并发没有锁</h3><p>我在编辑交接条时，另一个会话同时写入了新条目。没有文件锁，也没有合并机制，只能读最新文件后手动对齐。两个会话同时收尾，仍然可能互相覆盖。</p><h3 id="6-索引只查「有没有」，不查「对不对」"><a href="#6-索引只查「有没有」，不查「对不对」" class="headerlink" title="6. 索引只查「有没有」，不查「对不对」"></a>6. 索引只查「有没有」，不查「对不对」</h3><p>索引同步脚本只补缺失条目；过时描述、矛盾事实、失效链接不会报。跨会话查询也是索引检索，不是语义检索——条目少的时候够用，多了容易漏。</p><h2 id="它解决了什么，没解决什么"><a href="#它解决了什么，没解决什么" class="headerlink" title="它解决了什么，没解决什么"></a>它解决了什么，没解决什么</h2><table><thead><tr><th>解决了</th><th>没解决</th></tr></thead><tbody><tr><td>换会话不丢状态</td><td>自动注入是否每次可靠</td></tr><tr><td>注入成本可控</td><td>人格卡和记忆的漏记</td></tr><tr><td>内容透明、可 diff</td><td>多会话并发写</td></tr><tr><td>状态可归档、可回溯</td><td>语义检索</td></tr><tr><td>人格不被静默重写</td><td>完整 DLP &#x2F; 隐私边界</td></tr></tbody></table><p>它不是一个「完美实现」。目前能确认的是：文件结构、记忆库、人格卡、交接条和钩子配置都已落地；不能确认的是：自动注入和自动捕获在每一次真实会话里都可靠发生。</p><h2 id="如果你想试：最小闭环"><a href="#如果你想试：最小闭环" class="headerlink" title="如果你想试：最小闭环"></a>如果你想试：最小闭环</h2><p>不用一上来就搭全套。先做四件事：</p><ol><li>建一个 <code>HANDOFF.md</code>，只写当前主线、进行中、最近决定、待办、坑、指针；</li><li>建一个记忆索引，一行一条，正文一文件一事实；</li><li>加一个 <code>SessionStart</code> 钩子，把交接条注入上下文；</li><li>养成「阶段完成就写回」的习惯。</li></ol><p><code>SessionEnd</code> 捕获、字节上限、索引健康检查，都可以后面再加。</p><h2 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h2><p>存档模式不是产品，是一种习惯。</p><p>真正重要的不是「存了多少」，而是「下次能不能读出来」。等两个钩子在真实会话里验证通过，我再回来更新这篇。</p><hr><p>参考：这套方法目前还在单机运行中，文中数据来自 2026-12-01 的一次自检。</p>]]>
+    </content>
+    <id>https://blog.aokaoka.top/posts/3c219438.html</id>
+    <link href="https://blog.aokaoka.top/posts/3c219438.html"/>
+    <published>2026-12-01T09:00:00.000Z</published>
+    <summary>把跨会话的状态从对话里搬进文件：记忆库、交接条、人格卡和会话钩子。</summary>
+    <title>存档模式：让 AI 助手换会话不丢状态</title>
+    <updated>2026-12-01T08:56:49.647Z</updated>
+  </entry>
   <entry>
     <author>
       <name>AOKAOKA</name>
@@ -26,7 +45,7 @@
     <published>2024-12-23T03:26:18.894Z</published>
     <summary>用 Cloudflare Workers 搭建一个免费、可自定义线路的 CDN 路由导航页，含完整步骤。</summary>
     <title>使用 Cloudflare Workers 部署CDN路由页</title>
-    <updated>2026-11-28T07:12:47.889Z</updated>
+    <updated>2026-12-01T08:56:49.647Z</updated>
   </entry>
   <entry>
     <author>
@@ -43,7 +62,7 @@
     <published>2024-11-03T05:41:39.000Z</published>
     <summary>HTML 与 CSS 基础学习笔记，涵盖标签结构、样式、常见布局与组件示例。</summary>
     <title>前端编写</title>
-    <updated>2026-11-28T07:12:47.889Z</updated>
+    <updated>2026-12-01T08:56:49.647Z</updated>
   </entry>
   <entry>
     <author>
@@ -59,7 +78,7 @@
     <published>2024-10-10T07:55:44.000Z</published>
     <summary>添加大量外挂标签样式。</summary>
     <title>安知鱼主题标签 Tag Plugins</title>
-    <updated>2026-11-28T07:12:47.888Z</updated>
+    <updated>2026-12-01T08:56:49.647Z</updated>
   </entry>
   <entry>
     <author>
@@ -76,6 +95,6 @@
     <published>2024-10-06T04:08:51.000Z</published>
     <summary>笙竹小镇 Minecraft 互通服务器介绍：玩法、建筑展示与加入方式。</summary>
     <title>笙竹小镇[mc互通服]</title>
-    <updated>2026-11-28T07:12:47.889Z</updated>
+    <updated>2026-12-01T08:56:49.647Z</updated>
   </entry>
 </feed>
