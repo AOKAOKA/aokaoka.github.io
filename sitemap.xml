@@ -11,6 +11,33 @@
   </url>
   
   <url>
+    <loc>https://blog.aokaoka.top/tags/index.html</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.aokaoka.top/todolist/index.html</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.aokaoka.top/js/Twikoo.json</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.aokaoka.top/json/music.json</loc>
     
     <lastmod>2026-12-01</lastmod>
@@ -30,24 +57,6 @@
   
   <url>
     <loc>https://blog.aokaoka.top/privacy/index.html</loc>
-    
-    <lastmod>2026-12-01</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.aokaoka.top/tags/index.html</loc>
-    
-    <lastmod>2026-12-01</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.aokaoka.top/todolist/index.html</loc>
     
     <lastmod>2026-12-01</lastmod>
     
@@ -173,15 +182,6 @@
   </url>
   
   <url>
-    <loc>https://blog.aokaoka.top/js/Twikoo.json</loc>
-    
-    <lastmod>2026-12-01</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.aokaoka.top/posts/d50a.html</loc>
     
     <lastmod>2026-12-01</lastmod>
@@ -209,20 +209,6 @@
 
   
   <url>
-    <loc>https://blog.aokaoka.top/tags/Tag-Plugins/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.aokaoka.top/tags/Hexo/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.aokaoka.top/tags/cloudflare/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -231,6 +217,20 @@
   
   <url>
     <loc>https://blog.aokaoka.top/tags/CDN/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.aokaoka.top/tags/Tag-Plugins/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.aokaoka.top/tags/Hexo/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
