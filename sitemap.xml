@@ -101,15 +101,6 @@
   </url>
   
   <url>
-    <loc>https://blog.aokaoka.top/posts/d50a.html</loc>
-    
-    <lastmod>2026-12-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.aokaoka.top/posts/de2a4172.html</loc>
     
     <lastmod>2026-12-16</lastmod>
@@ -183,6 +174,15 @@
   
   <url>
     <loc>https://blog.aokaoka.top/copyright/index.html</loc>
+    
+    <lastmod>2026-12-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.aokaoka.top/posts/d50a.html</loc>
     
     <lastmod>2026-12-16</lastmod>
     
