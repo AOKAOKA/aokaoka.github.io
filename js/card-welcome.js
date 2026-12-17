@@ -35,8 +35,10 @@ const withTimeout = (promise, ms, label) =>
 const COUNTRY_CN = {
 	"China": "中国",
 	"United States": "美国",
+	"United States of America": "美国",
 	"Japan": "日本",
 	"South Korea": "韩国",
+	"Korea": "韩国",
 	"North Korea": "朝鲜",
 	"Russia": "俄罗斯",
 	"France": "法国",
@@ -47,9 +49,215 @@ const COUNTRY_CN = {
 	"United Kingdom": "英国",
 	"Hong Kong": "中国香港",
 	"Taiwan": "中国台湾",
-	"Macao": "中国澳门"
+	"Macao": "中国澳门",
+	"Macau": "中国澳门",
+	"Malaysia": "马来西亚",
+	"Thailand": "泰国",
+	"Vietnam": "越南",
+	"Viet Nam": "越南",
+	"India": "印度",
+	"Indonesia": "印度尼西亚",
+	"Philippines": "菲律宾",
+	"New Zealand": "新西兰",
+	"Italy": "意大利",
+	"Spain": "西班牙",
+	"Netherlands": "荷兰",
+	"Switzerland": "瑞士",
+	"Sweden": "瑞典",
+	"Norway": "挪威",
+	"Finland": "芬兰",
+	"Denmark": "丹麦",
+	"Poland": "波兰",
+	"Brazil": "巴西",
+	"Mexico": "墨西哥",
+	"Argentina": "阿根廷",
+	"South Africa": "南非",
+	"Egypt": "埃及",
+	"Turkey": "土耳其",
+	"Saudi Arabia": "沙特阿拉伯",
+	"United Arab Emirates": "阿联酋",
+	"Israel": "以色列",
+	"Ukraine": "乌克兰",
+	"Kazakhstan": "哈萨克斯坦",
+	"Mongolia": "蒙古",
+	"Pakistan": "巴基斯坦",
+	"Bangladesh": "孟加拉国",
+	"Myanmar": "缅甸",
+	"Cambodia": "柬埔寨",
+	"Laos": "老挝",
+	"Nepal": "尼泊尔",
+	"Sri Lanka": "斯里兰卡",
+	"Ireland": "爱尔兰",
+	"Belgium": "比利时",
+	"Austria": "奥地利",
+	"Portugal": "葡萄牙",
+	"Greece": "希腊",
+	"Czechia": "捷克",
+	"Czech Republic": "捷克",
+	"Hungary": "匈牙利",
+	"Romania": "罗马尼亚",
+	"Chile": "智利",
+	"Peru": "秘鲁",
+	"Colombia": "哥伦比亚"
 };
-const toCnCountry = (c) => (c && COUNTRY_CN[c]) || c;
+const COUNTRY_CN_LOWER = Object.fromEntries(
+	Object.entries(COUNTRY_CN).map(([k, v]) => [k.toLowerCase(), v])
+);
+const toCnCountry = (c) => {
+	if (!c) return c;
+	const text = String(c).trim();
+	return COUNTRY_CN[text] || COUNTRY_CN_LOWER[text.toLowerCase()] || text;
+};
+
+// 中国省级行政区英文名 → 中文（免 key 接口返回英文地名）
+const PROVINCE_CN = {
+	"beijing": "北京市",
+	"tianjin": "天津市",
+	"hebei": "河北省",
+	"shanxi": "山西省",
+	"inner mongolia": "内蒙古自治区",
+	"nei mongol": "内蒙古自治区",
+	"liaoning": "辽宁省",
+	"jilin": "吉林省",
+	"heilongjiang": "黑龙江省",
+	"shanghai": "上海市",
+	"jiangsu": "江苏省",
+	"zhejiang": "浙江省",
+	"anhui": "安徽省",
+	"fujian": "福建省",
+	"jiangxi": "江西省",
+	"shandong": "山东省",
+	"henan": "河南省",
+	"hubei": "湖北省",
+	"hunan": "湖南省",
+	"guangdong": "广东省",
+	"guangxi": "广西壮族自治区",
+	"guangxi zhuang": "广西壮族自治区",
+	"hainan": "海南省",
+	"chongqing": "重庆市",
+	"sichuan": "四川省",
+	"guizhou": "贵州省",
+	"yunnan": "云南省",
+	"tibet": "西藏自治区",
+	"xizang": "西藏自治区",
+	"shaanxi": "陕西省",
+	"gansu": "甘肃省",
+	"qinghai": "青海省",
+	"ningxia": "宁夏回族自治区",
+	"ningxia hui": "宁夏回族自治区",
+	"xinjiang": "新疆维吾尔自治区",
+	"xinjiang uygur": "新疆维吾尔自治区",
+	"xinjiang uyghur": "新疆维吾尔自治区",
+	"taiwan": "台湾省",
+	"hong kong": "香港特别行政区",
+	"macau": "澳门特别行政区",
+	"macao": "澳门特别行政区"
+};
+
+// 中国主要城市英文名 → 中文
+const CITY_CN = {
+	"beijing": "北京市",
+	"shanghai": "上海市",
+	"tianjin": "天津市",
+	"chongqing": "重庆市",
+	"guangzhou": "广州市",
+	"shenzhen": "深圳市",
+	"zhuhai": "珠海市",
+	"foshan": "佛山市",
+	"dongguan": "东莞市",
+	"zhongshan": "中山市",
+	"huizhou": "惠州市",
+	"yangjiang": "阳江市",
+	"shantou": "汕头市",
+	"hangzhou": "杭州市",
+	"ningbo": "宁波市",
+	"wenzhou": "温州市",
+	"jiaxing": "嘉兴市",
+	"shaoxing": "绍兴市",
+	"jinhua": "金华市",
+	"suzhou": "苏州市",
+	"nanjing": "南京市",
+	"wuxi": "无锡市",
+	"changzhou": "常州市",
+	"nantong": "南通市",
+	"xuzhou": "徐州市",
+	"yangzhou": "扬州市",
+	"chengdu": "成都市",
+	"mianyang": "绵阳市",
+	"wuhan": "武汉市",
+	"yichang": "宜昌市",
+	"xiangyang": "襄阳市",
+	"changsha": "长沙市",
+	"zhuzhou": "株洲市",
+	"zhengzhou": "郑州市",
+	"luoyang": "洛阳市",
+	"kaifeng": "开封市",
+	"nanyang": "南阳市",
+	"xinyang": "信阳市",
+	"zhumadian": "驻马店市",
+	"huanggang": "黄冈市",
+	"xian": "西安市",
+	"xianyang": "咸阳市",
+	"lanzhou": "兰州市",
+	"xining": "西宁市",
+	"yinchuan": "银川市",
+	"urumqi": "乌鲁木齐市",
+	"lhasa": "拉萨市",
+	"hohhot": "呼和浩特市",
+	"taiyuan": "太原市",
+	"shijiazhuang": "石家庄市",
+	"baoding": "保定市",
+	"tangshan": "唐山市",
+	"jinan": "济南市",
+	"qingdao": "青岛市",
+	"yantai": "烟台市",
+	"weifang": "潍坊市",
+	"linyi": "临沂市",
+	"shenyang": "沈阳市",
+	"dalian": "大连市",
+	"changchun": "长春市",
+	"harbin": "哈尔滨市",
+	"hefei": "合肥市",
+	"wuhu": "芜湖市",
+	"fuzhou": "福州市",
+	"xiamen": "厦门市",
+	"quanzhou": "泉州市",
+	"nanchang": "南昌市",
+	"nanning": "南宁市",
+	"guilin": "桂林市",
+	"haikou": "海口市",
+	"sanya": "三亚市",
+	"kunming": "昆明市",
+	"guiyang": "贵阳市",
+	"zunyi": "遵义市",
+	"langfang": "廊坊市"
+};
+
+const stripEnSuffix = (s) => String(s || '').trim().toLowerCase()
+	.replace(/[.'’]/g, '')
+	.replace(/\s+(municipality|province|autonomous region|special administrative region|sar|city|shi|sheng|zizhiqu)$/, '')
+	.trim();
+
+const toCnPlace = (map, value) => {
+	if (!value) return '';
+	const text = String(value).trim();
+	if (/[一-鿿]/.test(text)) return text;
+	const key = stripEnSuffix(text);
+	return map[key] || '';
+};
+
+// 把接口返回的英文地名转成中文；中国境内无法翻译的英文城市名直接省略，避免界面露出英文
+const localizePlace = (rawCountry, rawProv, rawCity) => {
+	const country = toCnCountry(rawCountry);
+	if (country !== "中国") {
+		return { country, prov: rawProv || '', city: rawCity || '' };
+	}
+	return {
+		country,
+		prov: toCnPlace(PROVINCE_CN, rawProv),
+		city: toCnPlace(CITY_CN, rawCity)
+	};
+};
 
 // 逐个尝试的 IP 查询接口，全部返回 {ip, data:{lng,lat,country,prov,city}}
 // 1. nsmao（原接口，中文数据；key 失效或服务恢复前会先失败再降级）
@@ -119,13 +327,14 @@ const showWelcome = ({
 	const {
 		lng,
 		lat,
-		country,
-		prov,
-		city
+		country: rawCountry,
+		prov: rawProv,
+		city: rawCity
 	} = data;
 	const welcomeInfo = getWelcomeInfoElement();
 	if (!welcomeInfo) return;
 
+	const { country, prov, city } = localizePlace(rawCountry, rawProv, rawCity);
 	const hasCoord = lng != null && lat != null;
 	const dist = hasCoord ? calculateDistance(lng, lat) : null;
 	const ipDisplay = ip ? formatIpDisplay(ip) : '未知';
@@ -149,7 +358,10 @@ const calculateDistance = (lng, lat) => {
 };
 const formatIpDisplay = (ip) => ip && ip.includes(":") ? "<br>好复杂，咱看不懂~(ipv6)" : ip;
 const formatLocation = (country, prov, city) => {
-	return country ? (country === "中国" ? `${prov} ${city}` : country) : '神秘地区';
+	if (!country) return '神秘地区';
+	if (country !== "中国") return country;
+	const parts = [...new Set([prov, city].filter(Boolean))];
+	return parts.length ? parts.join(' ') : '中国';
 };
 
 const generateWelcomeMessage = (pos, dist, ipDisplay, country, prov, city) => `
@@ -275,7 +487,7 @@ const showLoadingSpinner = () => {
 	welcomeInfoElement.innerHTML = '<div class="loading-spinner"></div>';
 };
 
-const IP_CACHE_KEY = 'ip_info_cache';
+const IP_CACHE_KEY = 'ip_info_cache_v2';
 const getIpInfoFromCache = () => {
 	const cached = localStorage.getItem(IP_CACHE_KEY);
 	if (!cached) return null;
