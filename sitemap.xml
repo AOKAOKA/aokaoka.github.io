@@ -11,6 +11,15 @@
   </url>
   
   <url>
+    <loc>https://blog.aokaoka.top/js/Twikoo.json</loc>
+    
+    <lastmod>2026-12-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.aokaoka.top/json/music.json</loc>
     
     <lastmod>2026-12-17</lastmod>
@@ -84,15 +93,6 @@
   
   <url>
     <loc>https://blog.aokaoka.top/games/index.html</loc>
-    
-    <lastmod>2026-12-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.aokaoka.top/js/Twikoo.json</loc>
     
     <lastmod>2026-12-17</lastmod>
     
