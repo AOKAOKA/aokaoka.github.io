@@ -101,7 +101,7 @@
   </url>
   
   <url>
-    <loc>https://blog.aokaoka.top/posts/d50a.html</loc>
+    <loc>https://blog.aokaoka.top/posts/de2a4172.html</loc>
     
     <lastmod>2026-12-19</lastmod>
     
@@ -110,7 +110,7 @@
   </url>
   
   <url>
-    <loc>https://blog.aokaoka.top/posts/de2a4172.html</loc>
+    <loc>https://blog.aokaoka.top/posts/d50a.html</loc>
     
     <lastmod>2026-12-19</lastmod>
     
@@ -191,6 +191,15 @@
   </url>
   
   <url>
+    <loc>https://blog.aokaoka.top/posts/3a524dea.html</loc>
+    
+    <lastmod>2026-12-19</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.aokaoka.top/posts/c7e379d9.html</loc>
     
     <lastmod>2026-12-17</lastmod>
@@ -250,6 +259,27 @@
   </url>
   
   <url>
+    <loc>https://blog.aokaoka.top/tags/R2/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.aokaoka.top/tags/EdgeOne/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.aokaoka.top/tags/%E5%9B%BE%E5%BA%8A/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.aokaoka.top/tags/Umami/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -264,6 +294,13 @@
   </url>
   
   <url>
+    <loc>https://blog.aokaoka.top/tags/CDN/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.aokaoka.top/tags/Tag-Plugins/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -272,13 +309,6 @@
   
   <url>
     <loc>https://blog.aokaoka.top/tags/Hexo/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.aokaoka.top/tags/CDN/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
