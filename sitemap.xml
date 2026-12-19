@@ -2,25 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://blog.aokaoka.top/posts/8f4c2a1d.html</loc>
-    
-    <lastmod>2026-12-19</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.aokaoka.top/vercel.json</loc>
-    
-    <lastmod>2026-12-19</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.aokaoka.top/js/Twikoo.json</loc>
     
     <lastmod>2026-12-19</lastmod>
     
@@ -83,6 +65,33 @@
   </url>
   
   <url>
+    <loc>https://blog.aokaoka.top/charts/index.html</loc>
+    
+    <lastmod>2026-12-19</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.aokaoka.top/cookies/index.html</loc>
+    
+    <lastmod>2026-12-19</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.aokaoka.top/copyright/index.html</loc>
+    
+    <lastmod>2026-12-19</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.aokaoka.top/essay/index.html</loc>
     
     <lastmod>2026-12-19</lastmod>
@@ -102,6 +111,15 @@
   
   <url>
     <loc>https://blog.aokaoka.top/games/index.html</loc>
+    
+    <lastmod>2026-12-19</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.aokaoka.top/js/Twikoo.json</loc>
     
     <lastmod>2026-12-19</lastmod>
     
@@ -155,15 +173,6 @@
   </url>
   
   <url>
-    <loc>https://blog.aokaoka.top/categories/index.html</loc>
-    
-    <lastmod>2026-12-19</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.aokaoka.top/air-conditioner/index.html</loc>
     
     <lastmod>2026-12-19</lastmod>
@@ -173,7 +182,7 @@
   </url>
   
   <url>
-    <loc>https://blog.aokaoka.top/charts/index.html</loc>
+    <loc>https://blog.aokaoka.top/categories/index.html</loc>
     
     <lastmod>2026-12-19</lastmod>
     
@@ -182,16 +191,7 @@
   </url>
   
   <url>
-    <loc>https://blog.aokaoka.top/cookies/index.html</loc>
-    
-    <lastmod>2026-12-19</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.aokaoka.top/copyright/index.html</loc>
+    <loc>https://blog.aokaoka.top/posts/8f4c2a1d.html</loc>
     
     <lastmod>2026-12-19</lastmod>
     
